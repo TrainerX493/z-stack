@@ -73,6 +73,36 @@ python3 plugins/z-stack/skills/pr-evidence/scripts/section.py --dir ./.evidence/
 
 `metrics.json` holds the raw samples and the command that made them. See the skill for the format.
 
+### `/z-stack:bird`
+
+End-to-end 3D bird creation, rigging, animation, and HD demo video pipeline in Blender.
+
+```text
+/z-stack:bird [--style <style>] [--creator <off|tripo|meshy|fal>] [--animations <ask|preset|custom>] <prompt>
+```
+
+- **`--style`** (default: `photorealistic`): locks the art style across all 8 orthographic views (`photorealistic`, `stylized`, `low-poly`, `anime`, `clay`, or custom).
+- **`--creator`** (default: `off`): choose `tripo` (Tripo AI), `meshy` (Meshy AI), or `fal` (fal.ai) via MCP or CLI to auto-generate both GLBs; when `off`, the skill generates all 8 aligned turnaround PNGs (4 open-wing + 4 closed-wing, displayed inline) and waits for your open-wing and closed-wing meshes.
+- **`--animations`** (default: `ask`): asks before rigging whether to use the bundled 52-bone universal avian skeleton (`Bird_Rig`) and 6-action suite (`Bird_Idle`, `Bird_Walk`, `Bird_Fly`, `Bird_Land`, `Bird_Eat`, `Bird_Walk_And_Fly` with natural blinking, split beak, takeoff/landing mesh swaps, and ground pecking) or generate custom animations.
+
+Connect optional 3D creators via **MCP** (Claude Code, `z-stack`, Antigravity, Cursor) or **CLI** in one command:
+
+```bash
+# Check installed CLIs, MCP configs, API keys, Blender & Pillow
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --check
+
+# Connect CLI + MCP automatically (auto-detects Claude Code / z-stack / Antigravity)
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install tripo --mode both
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy --mode both
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install fal   --mode both
+
+# Or connect MCP only into a specific client (`claude`, `zstack`, `antigravity`, `cursor`, `all`)
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy --mode mcp --target claude
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install tripo --mode mcp --target zstack
+```
+
+Even without installing an MCP server or third-party CLI, `scripts/generate_3d.py` talks directly to Tripo, Meshy, and fal.ai multiview-to-3D APIs using Python's standard library as soon as `TRIPO_API_KEY`, `MESHY_API_KEY`, or `FAL_KEY` is set. See [providers.md](plugins/z-stack/skills/bird/references/providers.md) for manual MCP configs and troubleshooting.
+
 ## Install
 
 ```bash
@@ -83,7 +113,7 @@ claude plugin marketplace add duolahypercho/z-stack
 claude plugin install z-stack@z-stack
 ```
 
-Then start a new session and run `/z-stack:ui-demo`, `/z-stack:evidence` or `/z-stack:pr-evidence`.
+Then start a new session and run `/z-stack:ui-demo`, `/z-stack:evidence`, `/z-stack:pr-evidence`, or `/z-stack:bird`.
 
 ## Layout
 
@@ -97,6 +127,10 @@ plugins/z-stack/
   skills/evidence/scripts/evidence.py   report builder
   skills/pr-evidence/SKILL.md       proof on a PR
   skills/pr-evidence/scripts/       chart.py, publish.py, section.py
+  skills/bird/SKILL.md              dual-mesh 3D bird turnaround, Blender rig & demo video
+  skills/bird/references/           providers.md, mcp_providers.json
+  skills/bird/scripts/              align_turnaround.py, setup_providers.py, generate_3d.py,
+                                    analyze_audio.py, rig_bird_blender.py, render_bird_demo.py
 ```
 
 ## License

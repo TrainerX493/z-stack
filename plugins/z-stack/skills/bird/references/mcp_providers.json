@@ -1,0 +1,27 @@
+{
+  "_comment": "Optional 3D Asset Creator & Blender MCP server templates for /z-stack:bird. Do NOT enable unused API-key-gated servers globally; run `python3 scripts/setup_providers.py --install <tripo|meshy|fal> --mode zstack-mcp` to merge only the provider(s) you use.",
+  "mcpServers": {
+    "tripo-mcp": {
+      "command": "uvx",
+      "args": ["tripo-mcp"],
+      "env": {
+        "TRIPO_API_KEY": "${TRIPO_API_KEY}"
+      }
+    },
+    "meshy-ai": {
+      "command": "npx",
+      "args": ["-y", "@meshy-ai/meshy-mcp-server"],
+      "env": {
+        "MESHY_API_KEY": "${MESHY_API_KEY}"
+      }
+    },
+    "fal-ai": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.fal.ai/mcp-relay"]
+    },
+    "blender-mcp": {
+      "command": "uvx",
+      "args": ["blender-mcp"]
+    }
+  }
+}
