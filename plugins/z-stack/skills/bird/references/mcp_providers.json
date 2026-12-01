@@ -19,6 +19,13 @@
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://mcp.fal.ai/mcp-relay"]
     },
+    "elevenlabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp"],
+      "env": {
+        "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}"
+      }
+    },
     "blender-mcp": {
       "command": "uvx",
       "args": ["blender-mcp"]

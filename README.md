@@ -84,17 +84,19 @@ End-to-end 3D bird creation, rigging, animation, and HD demo video pipeline in B
 - **`--style`** (default: `photorealistic`): locks the art style across all 8 orthographic views (`photorealistic`, `stylized`, `low-poly`, `anime`, `clay`, or custom).
 - **`--creator`** (default: `off`): choose `tripo` (Tripo AI), `meshy` (Meshy AI), or `fal` (fal.ai) via MCP or CLI to auto-generate both GLBs; when `off`, the skill generates all 8 aligned turnaround PNGs (4 open-wing + 4 closed-wing, displayed inline) and waits for your open-wing and closed-wing meshes.
 - **`--animations`** (default: `ask`): asks before rigging whether to use the bundled 52-bone universal avian skeleton (`Bird_Rig`) and 6-action suite (`Bird_Idle`, `Bird_Walk`, `Bird_Fly`, `Bird_Land`, `Bird_Eat`, `Bird_Walk_And_Fly` with natural blinking, split beak, takeoff/landing mesh swaps, and ground pecking) or generate custom animations.
+- **`--audio-creator`** (default: `ask`): asks whether to synthesize species-matched bird call & wing-flap SFX automatically via **ElevenLabs** (`ELEVENLABS_API_KEY` / `elevenlabs-mcp`) or **fal.ai** (`FAL_KEY` / `elevenlabs/sound-effects/v3`), use your own `.mp3`/`.wav`, or run silent procedural timing.
 
-Connect optional 3D creators via **MCP** (Claude Code, `z-stack`, Antigravity, Cursor) or **CLI** in one command:
+Connect optional 3D & audio creators via **MCP** (Claude Code, `z-stack`, Antigravity, Cursor) or **CLI** in one command:
 
 ```bash
 # Check installed CLIs, MCP configs, API keys, Blender & Pillow
 python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --check
 
 # Connect CLI + MCP automatically (auto-detects Claude Code / z-stack / Antigravity)
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install tripo --mode both
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy --mode both
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install fal   --mode both
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install tripo      --mode both
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy      --mode both
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install fal        --mode both
+python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install elevenlabs --mode both
 
 # Or connect MCP only into a specific client (`claude`, `zstack`, `antigravity`, `cursor`, `all`)
 python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy --mode mcp --target claude
