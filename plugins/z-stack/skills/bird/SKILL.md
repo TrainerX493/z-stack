@@ -40,9 +40,10 @@ Parse the invocation before generating anything:
 | `--creator` (aliases: `--asset-creator`, `--3d`) | `off` | `off`, `tripo`, `meshy`, `fal` | `off`: generate all 8 turnaround PNGs, then **wait for the user** to supply both `.glb`/`.fbx` meshes. `tripo` / `meshy` / `fal`: auto-generate both GLBs via MCP or CLI. |
 | `--fal-model` | `tripo3d/h3.1/multiview-to-3d` | Any fal.ai multiview-to-3D model ID (e.g. `fal-ai/hunyuan3d/v2/multi-view`, `meshy/v7/multi-image-to-3d`) | Only used when `--creator fal`. |
 | `--animations` | `ask` | `ask`, `preset`, `custom` | `ask` (default): ask the user before rigging whether to use our bundled skeleton/animations or custom ones. |
+| `--audio-creator` | `ask` | `ask`, `off`, `elevenlabs`, `fal` | `ask` (default): ask whether to generate bird call & wing-flap SFX via ElevenLabs or fal.ai (MCP or CLI), use uploaded files, or keep silent procedural timing. |
 | `--height` | `0.55` | Float (meters) | Normalized standing crown height in Blender. |
 | `--coo-audio` / `--flap-audio` | *(none)* | Paths to `.mp3` / `.wav` | Optional bird call & wing-flap SFX; enables FFT pitch/RMS beak sync and wing-clap peak lock. |
-| `--setup` | *(none)* | `check`, `tripo`, `meshy`, `fal`, `all` | Checks or installs provider CLIs/MCPs (see Section 2) and exits without running the bird pipeline if no `<prompt>` is given. |
+| `--setup` | *(none)* | `check`, `tripo`, `meshy`, `fal`, `elevenlabs`, `all` | Checks or installs 3D & audio provider CLIs/MCPs (see Section 2) and exits without running the bird pipeline if no `<prompt>` is given. |
 | `<prompt>` | *(required unless `--setup`)* | Species & appearance description | e.g., `rock pigeon`, `American crow`, `blue jay`, `barn owl`. |
 
 If the user gives a bare prompt with no flags (e.g. `/z-stack:bird snowy owl`), default to `--style photorealistic --creator off --animations ask`.
@@ -196,7 +197,23 @@ Unless the user already passed `--animations preset` or `--animations custom` wi
    - **(Recommended) Built-in Full Lifecycle Suite** — exports reusable `Bird_Idle`, `Bird_Walk`, `Bird_Fly`, `Bird_Land`, `Bird_Eat`, and the full `Bird_Walk_And_Fly` showcase (idle + natural blinking → walk + audio/procedural cooing → crouch → explosive takeoff mesh swap → banked soaring flight → air-braking flare landing → touchdown swap → ground crumb pecking/eating → chew/swallow & closing call).
    - **Custom animations** — ask what behaviors the user wants (e.g., perched singing, hovering, diving swoop, swimming, threat display), write a custom action script (`--custom-anim-script <path.py>`), and run it on `Bird_Rig`.
    - **Built-in suite + custom actions** — keep all 6 default actions and append custom ones.
-3. **Optional Audio:** Mention they can optionally provide bird call and wing-flap `.mp3`/`.wav` files for FFT pitch/RMS beak sync and wingbeat peak locking (otherwise procedural timing is used cleanly).
+3. **Audio SFX (ask whenever `--audio-creator ask` and no `--coo-audio` / `--flap-audio` were supplied):**
+   - **Generate with ElevenLabs** — uses connected `elevenlabs` MCP or `scripts/generate_audio.py --provider elevenlabs` (`ELEVENLABS_API_KEY`) to synthesize realistic species-matched call + takeoff wing-flap MP3s automatically.
+   - **Generate with fal.ai** — uses connected `fal-ai` MCP or `scripts/generate_audio.py --provider fal` (`FAL_KEY`, `elevenlabs/sound-effects/v3` or `fal-ai/stable-audio-25/text-to-audio`) to synthesize both clips automatically.
+   - **Use my own audio files** — user supplies `.mp3`/`.wav` paths for bird call and/or wing-flaps.
+   - **Silent / procedural timing** — no audio needed; beak calls and 9.5 Hz takeoff wingbeats still animate cleanly.
+
+   If the user picks **ElevenLabs** or **fal.ai**, call the active MCP sound-effects tool if connected, or run:
+
+   ```bash
+   python3 <this skill's base directory>/scripts/generate_audio.py \
+     --provider <elevenlabs|fal> \
+     --species "<prompt>" \
+     --out-call <out_dir>/<slug>_call.mp3 \
+     --out-flap <out_dir>/<slug>_flaps.mp3
+   ```
+
+   *(If the key/MCP is not yet configured, run `setup_providers.py --install <elevenlabs|fal> --mode both` or ask the user to export `ELEVENLABS_API_KEY` / `FAL_KEY`.)*
 
 ---
 

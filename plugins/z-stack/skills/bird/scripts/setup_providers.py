@@ -62,7 +62,7 @@ PROVIDERS = {
         "claude_mcp_cmd": ["npx", "-y", "@meshy-ai/meshy-mcp-server"],
     },
     "fal": {
-        "name": "fal.ai",
+        "name": "fal.ai (3D + Audio SFX)",
         "env_var": "FAL_KEY",
         "mcp_key": "fal-ai",
         "python_mods": ["fal_client"],
@@ -71,6 +71,16 @@ PROVIDERS = {
         "shell_mcp_install": "curl -fsSL https://fal.ai/mcp/install.sh | bash",
         "claude_mcp_base": ["claude", "mcp", "add", "-s", "user", "fal-ai"],
         "claude_mcp_cmd": ["npx", "-y", "mcp-remote", "https://mcp.fal.ai/mcp-relay"],
+    },
+    "elevenlabs": {
+        "name": "ElevenLabs (Audio SFX)",
+        "env_var": "ELEVENLABS_API_KEY",
+        "mcp_key": "elevenlabs",
+        "python_mods": ["elevenlabs"],
+        "cli_bins": ["elevenlabs-mcp"],
+        "cli_install": [[sys.executable, "-m", "pip", "install", "--user", "elevenlabs-mcp"]],
+        "claude_mcp_base": ["claude", "mcp", "add", "-s", "user", "elevenlabs"],
+        "claude_mcp_cmd": ["uvx", "elevenlabs-mcp"],
     },
     "blender": {
         "name": "Blender MCP (optional)",
@@ -84,7 +94,7 @@ PROVIDERS = {
     },
 }
 
-CREATOR_KEYS = ("tripo", "meshy", "fal")
+CREATOR_KEYS = ("tripo", "meshy", "fal", "elevenlabs")
 
 
 def find_blender() -> str | None:
@@ -332,13 +342,13 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Print JSON diagnostics for Blender, Pillow, and 3D providers")
     parser.add_argument(
         "--install",
-        choices=("tripo", "meshy", "fal", "blender", "all"),
+        choices=("tripo", "meshy", "fal", "elevenlabs", "blender", "all"),
         default=None,
-        help="Install CLI/SDK and/or register MCP server for a provider (`all` installs tripo, meshy, fal)",
+        help="Install CLI/SDK and/or register MCP server for a provider (`all` installs tripo, meshy, fal, elevenlabs)",
     )
     parser.add_argument(
         "--uninstall",
-        choices=("tripo", "meshy", "fal", "blender", "all"),
+        choices=("tripo", "meshy", "fal", "elevenlabs", "blender", "all"),
         default=None,
         help="Remove registered MCP server(s) from the chosen target",
     )
@@ -354,7 +364,7 @@ def main() -> None:
         default="auto",
         help="Where to register MCP servers (default: auto-detect installed clients)",
     )
-    parser.add_argument("--provider", choices=("tripo", "meshy", "fal", "blender", "all"), default="all", help="Filter --check")
+    parser.add_argument("--provider", choices=("tripo", "meshy", "fal", "elevenlabs", "blender", "all"), default="all", help="Filter --check")
     parser.add_argument("--api-key", default=None, help="Optional API key to store when configuring a single provider MCP")
     parser.add_argument("--dry-run", action="store_true", help="Show commands and config diffs without executing")
     args = parser.parse_args()
