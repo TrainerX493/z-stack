@@ -27,7 +27,7 @@ Use the first that fits. Read the project's README, AGENTS.md / CLAUDE.md and `s
 | A static page | Built-in browser `navigate` to the file, screenshot |
 | An iOS app | iOS Simulator `screenshot` |
 | A native Mac app with no preview mode | computer-use `app_screenshot` |
-| A native Linux app (for example Bevy and egui) | The project's own capture command. Otherwise run the app in a real session and capture its window: on Hyprland, `hyprctl clients -j` gives the window's `at` and `size`, and `grim -g "<x>,<y> <w>x<h>" <out.png>` captures it; on X11, `import -window <id>`. For motion, `gpu-screen-recorder` or `wf-recorder`. |
+| A native Linux app (for example Bevy and egui) | The project's own capture command. Otherwise run the app in a real session and capture its window: on Hyprland, float the window, take its `stableId` from `hyprctl clients -j` and run `grim -T <stableId> <out.png>`, which captures only the window's own pixels (`grim -g` with its geometry would also catch notifications and overlapping windows); on X11, `import -window <id>`. For motion, `gpu-screen-recorder` or `wf-recorder`. |
 
 Same fixture, same window size, same appearance, same flags on both sides. Synthetic data only: never capture personal tabs, accounts, cookies or private files.
 

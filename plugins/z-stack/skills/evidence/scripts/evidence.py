@@ -40,7 +40,7 @@ def diff_pair(before, after, out):
     if a.size != b.size:
         return None, f"sizes differ ({a.size[0]}x{a.size[1]} vs {b.size[0]}x{b.size[1]})"
     delta = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v >= DIFF_THRESHOLD else 0)
-    changed = sum(1 for v in delta.getdata() if v)
+    changed = delta.histogram()[255]  # delta is mode L with only 0 and 255; getdata() is deprecated
     base = Image.blend(b, Image.new("RGB", b.size, (0, 0, 0)), 0.65)
     red = Image.new("RGB", b.size, (255, 48, 48))
     Image.composite(red, base, delta).save(out)
