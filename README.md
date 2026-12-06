@@ -164,7 +164,7 @@ plugins/z-stack/
 
 ## This fork
 
-This fork adds opt-in project evidence policies to `ui-demo`, `evidence` and `pr-evidence`, commit-pinned PR evidence, and native Linux capture routes, and leaves out the bundled ElevenLabs MCP. See [FORK.md](FORK.md) for the changes, install and upstream updates.
+This fork adds opt-in project evidence policies to `ui-demo`, `evidence` and `pr-evidence`, commit-pinned PR evidence, and native Linux capture routes, and leaves out the bundled ElevenLabs MCP for Claude Code (the Antigravity `mcp_config.json` keeps it, as upstream). See [FORK.md](FORK.md) for the changes, install and upstream updates.
 
 ## License
 
