@@ -27,6 +27,7 @@ Use the first that fits. Read the project's README, AGENTS.md / CLAUDE.md and `s
 | A static page | Built-in browser `navigate` to the file, screenshot |
 | An iOS app | iOS Simulator `screenshot` |
 | A native Mac app with no preview mode | computer-use `app_screenshot` |
+| A native Linux app (for example Bevy and egui) | The project's own capture command. Otherwise run the app in a real session and capture its window: on Hyprland, `hyprctl clients -j` gives the window's `at` and `size`, and `grim -g "<x>,<y> <w>x<h>" <out.png>` captures it; on X11, `import -window <id>`. For motion, `gpu-screen-recorder` or `wf-recorder`. |
 
 Same fixture, same window size, same appearance, same flags on both sides. Synthetic data only: never capture personal tabs, accounts, cookies or private files.
 
@@ -36,7 +37,7 @@ Same fixture, same window size, same appearance, same flags on both sides. Synth
 - **After** comes from the working tree as it is.
 - Builds are slow. Start both in the background at once, and write the plan or the report command while they run.
 - Name files the same on both sides: `before/<pair>.png`, `after/<pair>.png`.
-- Remove the worktree when done: `git worktree remove --force <scratch>/before-src`.
+- Remove the worktree when done: check that `git -C <scratch>/before-src status --short` prints nothing, then `git worktree remove <scratch>/before-src`. When it prints changes, leave the worktree and report them.
 
 ## 4. Look at every image
 
@@ -68,6 +69,22 @@ Where the folder goes:
    - A table: pair · what changed · changed pixels.
    - **Verified:** what the images prove.
    - **Not verified:** what they don't (interaction, motion, other sizes, VoiceOver, real data). Screenshots of a synthetic fixture are not acceptance of the real flow. Say so.
+
+<!-- fork: project evidence policy -->
+## Native apps, spatial state and nonvisual proof
+
+When the repository has a project evidence policy (`docs/agents/z-stack.md`), read it first: it names the capture command, fixtures and evidence locations.
+
+Record in each pair's note, and in the reply, the conditions both sides share:
+
+- the base and after commit SHAs (pass the after SHA to `--after`, and say when the working tree was dirty);
+- the fixture and random seed;
+- the window size and UI scale, theme, camera or viewport pose, overlays shown, and simulation step;
+- the renderer, GPU and driver for native 3D.
+
+For spatial work, capture the views that show the change: the 2D plan, the 3D view, and navigation or collision overlays. For motion (movement, camera transitions, animation), add a recording or frame sequence with a trace of the inputs. A headless or offscreen render shows the frame, and only a real window under a compositor shows input handling.
+
+When one side can't be captured, report which side and why. Pair only images of the same app under the same conditions. For timings, run the two sides one after the other with nothing else building.
 
 ## Rules
 

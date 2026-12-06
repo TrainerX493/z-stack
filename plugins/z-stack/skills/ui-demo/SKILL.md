@@ -133,6 +133,20 @@ The person or the team picks. A recommendation is not a pick, so stop here and a
   - **Build:** the files and components it touches, the states to cover, and open questions.
 - Only now touch product code, and build the picked option only. Use its screenshots as the target, and `/z-stack:evidence` to show the real before and after.
 
+<!-- fork: project evidence policy -->
+## Native desktop and spatial editors
+
+When the repository has a project evidence policy (`docs/agents/z-stack.md`), read it before step 1: it names the fixed design rules, approved controls, window sizes and scenarios, and where decisions are recorded.
+
+For a native desktop app (for example Bevy and egui), demo only the decisions that are still open:
+
+- **Size:** the app's default window and its smallest supported desktop size, at each relevant UI scale. The 375-wide check in step 5 applies to the demo page, so people can review it on a phone; it says nothing about the app.
+- **Spatial scenarios:** for map, level or 3D editors, draw the scenarios where the options differ, such as a 2D plan, a 3D viewport pose, stacked or overlapping elements, an invalid placement and an undo, and a dense map.
+- **Today:** a real capture of the running app (see `z-stack:evidence`). When none can be captured, mark Today unavailable and say why.
+- **Limits:** an HTML demo shows layout and flow. Native rendering, 3D picking, input handling and frame time need a native prototype or the real app, and the reply lists them under **Not shown**.
+
+Record the pick and the path or link to the demo where the policy says (spec, ADR or issue).
+
 ## Rules
 
 - No product code changes before a pick. Reading code is fine; the site lives outside the app's sources.

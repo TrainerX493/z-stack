@@ -77,7 +77,10 @@ def main():
     except (subprocess.CalledProcessError, ValueError, KeyError, json.JSONDecodeError) as error:
         parser.error(getattr(error, "stderr", None) or str(error))
 
-    remote_has = git("ls-remote", "--exit-code", "--heads", args.remote, BRANCH, cwd=root, check=False).returncode == 0
+    probe = git("ls-remote", "--exit-code", "--heads", args.remote, BRANCH, cwd=root, check=False)
+    if probe.returncode not in (0, 2):
+        parser.error(f"could not inspect evidence branch: {probe.stderr.strip()}")
+    remote_has = probe.returncode == 0
     work = Path(tempfile.mkdtemp(prefix="z-stack-evidence-"))
     tree = work / "tree"
     scratch = f"{BRANCH}-new-{os.getpid()}"
@@ -101,6 +104,7 @@ def main():
         else:
             git("commit", "-m", f"docs: evidence for {key}", cwd=tree)
             git("push", args.remote, f"HEAD:refs/heads/{BRANCH}", cwd=tree)
+        evidence_commit = git("rev-parse", "HEAD", cwd=tree).stdout.strip()
     except subprocess.CalledProcessError as error:
         print(f"git {' '.join(error.cmd[1:])} failed:\n{error.stderr}", file=sys.stderr)
         return 1
@@ -109,6 +113,8 @@ def main():
         git("branch", "-D", scratch, cwd=root, check=False)
         shutil.rmtree(work, ignore_errors=True)
     print(f"Published {len(chosen)} files")
+    print(f"Evidence commit: {evidence_commit}")
+    print(f"Pinned URL: https://github.com/{slug}/raw/{evidence_commit}/{key}/")
     print(f"https://github.com/{slug}/raw/{BRANCH}/{key}/")
     return 0
 

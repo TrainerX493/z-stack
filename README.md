@@ -147,7 +147,7 @@ Then start a new session and run `/z-stack:ui-demo`, `/z-stack:evidence`, `/z-st
 .claude-plugin/marketplace.json     marketplace entry
 plugins/z-stack/
   .claude-plugin/plugin.json
-  .mcp.json                         bundled ElevenLabs OAuth MCP (Claude Code)
+  (.mcp.json removed in this fork; see FORK.md)
   plugin.json                       native plugin manifest (Antigravity)
   mcp_config.json                   bundled ElevenLabs OAuth MCP (Antigravity)
   skills/ui-demo/SKILL.md           options to pick from, before building
@@ -161,6 +161,10 @@ plugins/z-stack/
   skills/bird/scripts/              align_turnaround.py, setup_providers.py, generate_3d.py,
                                     generate_audio.py, analyze_audio.py, rig_bird_blender.py, render_bird_demo.py
 ```
+
+## This fork
+
+This fork adds opt-in project evidence policies to `ui-demo`, `evidence` and `pr-evidence`, commit-pinned PR evidence, and native Linux capture routes, and leaves out the bundled ElevenLabs MCP. See [FORK.md](FORK.md) for the changes, install and upstream updates.
 
 ## License
 

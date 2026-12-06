@@ -30,6 +30,16 @@ def evidence_key(pr, branch):
     return f"branch-{slug}"
 
 
+def check_pinned(ref, key):
+    """Refuse a pinned commit that lacks this evidence folder; warn when the commit isn't local."""
+    def found(spec):
+        return subprocess.run(["git", "cat-file", "-e", spec], capture_output=True).returncode == 0
+    if not found(f"{ref}^{{commit}}"):
+        print(f"warning: {ref} is not in the local repository, so its {key}/ folder was not checked", file=sys.stderr)
+    elif not found(f"{ref}:{key}"):
+        raise ValueError(f"evidence commit {ref} has no {key}/ folder: pass the SHA publish.py printed for these flags")
+
+
 def screenshots(folder, url):
     manifest = folder / "manifest.json"
     if not manifest.is_file():
@@ -65,12 +75,21 @@ def main():
     parser.add_argument("--pr", type=int, help="the PR number, once the PR exists")
     parser.add_argument("--branch", help="before the PR exists: its head branch (default: the current branch)")
     parser.add_argument("--repo", help="owner/name; defaults to the current repository")
+    parser.add_argument("--evidence-ref", help="full published evidence commit SHA, for immutable image links")
     args = parser.parse_args()
     folder = args.dir.resolve()
     try:
         key = evidence_key(args.pr, args.branch)
-        url = f"https://github.com/{args.repo or repo_slug()}/raw/{BRANCH}/{key}/"
+        ref = args.evidence_ref or BRANCH
+        if args.evidence_ref and not re.fullmatch(r"[0-9a-fA-F]{40}", ref):
+            raise ValueError("--evidence-ref must be the full 40-character Git commit SHA")
+        if args.evidence_ref:
+            check_pinned(ref, key)
+        slug = args.repo or repo_slug()
+        url = f"https://github.com/{slug}/raw/{ref}/{key}/"
         body = screenshots(folder, url) + charts(folder, url)
+        if body and args.evidence_ref:
+            body += [f"[Browse pinned evidence files](https://github.com/{slug}/tree/{ref}/{key})", ""]
     except (subprocess.CalledProcessError, json.JSONDecodeError, KeyError, ValueError) as error:
         parser.error(str(error))
     if not body:
