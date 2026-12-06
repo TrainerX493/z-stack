@@ -106,7 +106,7 @@ When the repository has a project evidence policy (`docs/agents/z-stack.md`), re
 
 - **Pin the evidence.** `publish.py` prints `Evidence commit: <sha>`. Pass that SHA to `section.py --evidence-ref <sha>` with the same `--pr` or `--branch`. The links then point at that commit, so a later publish to the same folder leaves earlier links, including links in review reports, showing exactly what was inspected. Never rewrite or force-push the evidence branch; if a push is rejected, fetch and rerun.
 - **Private repositories.** Images on a private repository load only for signed-in readers with access. After opening or editing the PR, check that each image renders. The pinned section also links the evidence folder, which is the fallback when an image doesn't embed.
-- **Alongside other templates.** When the PR body follows another template (for example a Summary / Evidence / Merge Danger layout), put this section in its Evidence slot and keep the rest of the body, its test plan, review links and closing references.
+- **Alongside other templates.** When the PR body follows another template (for example a problem, fix and evidence body), put this section where that template puts evidence and keep the rest of the body, including its closing references.
 - **Review gates.** This skill proves the change to a reviewer. It does not stand in for a required independent review: when the repository requires one, open or mark the PR ready only once that review and the evidence it needs are done.
 
 ## Rules
