@@ -31,6 +31,8 @@ Use the first that fits. Read the project's README, AGENTS.md / CLAUDE.md and `s
 
 Same fixture, same window size, same appearance, same flags on both sides. Synthetic data only: never capture personal tabs, accounts, cookies or private files.
 
+A headless compositor or browser you start yourself makes its sockets in `XDG_RUNTIME_DIR` (Sway, Weston) or `TMPDIR` (Chromium). Make those folders short, such as `mktemp -d /tmp/cap.XXXXXX`. Linux caps a socket path at 107 bytes, and past that Sway crashes on start and Chromium aborts at launch.
+
 ## 3. Capture before, then after
 
 - **Before** comes from a detached worktree at the base: `git worktree add --detach <scratch>/before-src <base>`. Build and capture there. Never stash, reset or check out over the person's working tree.
