@@ -29,28 +29,6 @@ python3 plugins/z-stack/skills/ambitious/scripts/ambition.py impossible list
 python3 plugins/z-stack/skills/ambitious/scripts/ambition.py experiment list --status overdue
 ```
 
-### `/z-stack:game-cinematic`
-
-Global, engine-agnostic physically based lookdev and game cinematography workflow that turns flat, artificial 3D lighting into grounded, cinematic, lived-in imagery while keeping frame rates high (60–120+ FPS) across any renderer (WebGPU/wgpu, Three.js/WebGL, Blender, Unreal, Unity, Godot, or custom shaders).
-
-```text
-/z-stack:game-cinematic [--focus <all|lighting|composition|aging|wetness|atmosphere|tonemap|optics>] [--weather <auto|dry|damp|rain>] [--style <filmic|natural|noir|high-key|low-key|custom>] [--fps <auto|120|60|30>] [--rt <auto|on|off>] [--rounds <N>] [--audit-only] [<target>]
-```
-
-1. **Whole-game analysis & selective tech plan first:** inspects the entire game (genre, environments, cameras, hardware/FPS tier, existing passes) and builds a `NEEDED / TUNE EXISTING / SKIP` matrix before touching code.
-2. **High-FPS hybrid lighting, RT & multi-bounce GI:** balances baked lightmaps/SH probes, dynamic shadows/contact shadows, hardware RT (shadows/reflections/RTAO/ReSTIR when supported), real-time radiance-cache multi-bounce GI/color bleeding, LTC area/emissive lights, light portals, and `EV100` auto-exposure while killing unmotivated world fill/rim.
-3. **Full game cinematography craft:** guides the player's eye via value hierarchy, shapes hard/soft penumbras, raking side light, gobos/cookies, high-key/low-key contrast, narrative warm/cool color palettes, motivated practicals, and hero-character/cutscene three-point & portrait lighting (Rembrandt, Butterfly, Short/Broad, occlusion-gated silhouette rim).
-4. **Roughness-first contrast, micro-BRDFs & human aging ("scratches of time"):** lifts flat roughness clamps with micro-detail + NDF specular AA, adds SSSS skin/foliage translucency and clearcoat/anisotropy/sheen, replaces razor-sharp 90° edges with 4–8 mm micro-bevels, and models usage wear (worn stair walking corridors, chipped nosings, riser scuffs, dusty inner corners).
-5. **Damp ground, rain reflections, atmospherics, tone mapping & multi-round critique:** adds porosity wet darkening, near-field GTAO + specular occlusion, real-time rainy reflections & caustics, temporal froxel volumetric fog/godrays/local light cones, fused AgX + sensitometric H&D shadow toe/shoulder + post-TAA film grain/halation/cos⁴ vignetting, then runs **3 visual critique-and-refinement passes** (macro lighting → zoomed-in micro-details → motion/optics/kill-switches).
-
-The companion diagnostic CLI also runs on its own:
-
-```bash
-python3 plugins/z-stack/skills/game-cinematic/scripts/cinematic_check.py compare \
-  --before before.png --after after.png --json-out diag.json
-python3 plugins/z-stack/skills/game-cinematic/scripts/cinematic_check.py curve-check
-```
-
 ### `/z-stack:ui-demo`
 
 Mocks up a UI change before any product code is touched, as one demo site with every design side by side, so people pick the design instead of reading about it.
@@ -144,53 +122,17 @@ The tally script also runs on its own:
 python3 plugins/z-stack/skills/game-audit/scripts/tally.py Docs/GAME-AUDIT.md --write
 ```
 
-### `/z-stack:tpose-turnaround`
-
-Generate aligned front, back, left and right reference views of a character for 3D modeling.
-
-### `/z-stack:bird`
-
-End-to-end 3D bird creation, rigging, animation, and HD demo video pipeline in Blender.
-
-```text
-/z-stack:bird [--style <style>] [--creator <off|tripo|meshy|fal>] [--animations <ask|preset|custom>] <prompt>
-```
-
-- **`--style`** (default: `photorealistic`): locks the art style across all 8 orthographic views (`photorealistic`, `stylized`, `low-poly`, `anime`, `clay`, or custom).
-- **`--creator`** (default: `off`): choose `tripo` (Tripo AI), `meshy` (Meshy AI), or `fal` (fal.ai) via MCP or CLI to auto-generate both GLBs; when `off`, the skill generates all 8 aligned turnaround PNGs (4 open-wing + 4 closed-wing, displayed inline) and waits for your open-wing and closed-wing meshes.
-- **`--animations`** (default: `ask`): asks before rigging whether to use the bundled 52-bone universal avian skeleton (`Bird_Rig`) and 6-action suite (`Bird_Idle`, `Bird_Walk`, `Bird_Fly`, `Bird_Land`, `Bird_Eat`, `Bird_Walk_And_Fly` with natural blinking, split beak, takeoff/landing mesh swaps, and ground pecking) or generate custom animations.
-- **`--audio-creator`** (default: `ask`): asks whether to synthesize species-matched bird call & wing-flap SFX automatically via **ElevenLabs** (hosted OAuth MCP `https://api.elevenlabs.io/v1/mcp`, not bundled in this fork: `bird` gives the `claude mcp add` command on request — zero API keys or local runtimes required — or `ELEVENLABS_API_KEY` REST CLI) or **fal.ai** (`FAL_KEY` / `elevenlabs/sound-effects/v3`), use your own `.mp3`/`.wav`, or run silent procedural timing.
-
-Connect optional 3D & audio creators via **MCP** (Claude Code, `z-stack`, Antigravity, Cursor) or **CLI** in one command:
-
-```bash
-# Check installed CLIs, MCP configs, API keys, Blender & Pillow
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --check
-
-# Connect CLI + MCP automatically (auto-detects Claude Code / z-stack / Antigravity)
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install tripo      --mode both
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy      --mode both
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install fal        --mode both
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install elevenlabs --mode both
-
-# Or connect MCP only into a specific client (`claude`, `zstack`, `antigravity`, `cursor`, `all`)
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install meshy --mode mcp --target claude
-python3 plugins/z-stack/skills/bird/scripts/setup_providers.py --install tripo --mode mcp --target zstack
-```
-
-Even without installing an MCP server or third-party CLI, `scripts/generate_3d.py` talks directly to Tripo, Meshy, and fal.ai multiview-to-3D APIs using Python's standard library as soon as `TRIPO_API_KEY`, `MESHY_API_KEY`, or `FAL_KEY` is set. See [providers.md](plugins/z-stack/skills/bird/references/providers.md) for manual MCP configs and troubleshooting.
-
 ## Install
 
 ```bash
-claude plugin marketplace add duolahypercho/z-stack
+claude plugin marketplace add TrainerX493/z-stack
 ```
 
 ```bash
 claude plugin install z-stack@z-stack
 ```
 
-Then start a new session and run `/z-stack:ambitious`, `/z-stack:game-cinematic`, `/z-stack:ui-demo`, `/z-stack:evidence`, `/z-stack:pr-evidence`, `/z-stack:game-audit`, `/z-stack:bird`, or `/z-stack:tpose-turnaround`.
+Then start a new session and run `/z-stack:ambitious`, `/z-stack:ui-demo`, `/z-stack:evidence`, `/z-stack:pr-evidence` or `/z-stack:game-audit`.
 
 ## Layout
 
@@ -198,33 +140,22 @@ Then start a new session and run `/z-stack:ambitious`, `/z-stack:game-cinematic`
 .claude-plugin/marketplace.json     marketplace entry
 plugins/z-stack/
   .claude-plugin/plugin.json
-  (.mcp.json removed in this fork; see FORK.md)
+  (.mcp.json and mcp_config.json removed in this fork; see FORK.md)
   plugin.json                       native plugin manifest (Antigravity)
-  mcp_config.json                   bundled ElevenLabs OAuth MCP (Antigravity)
   skills/ambitious/SKILL.md         10x–100x scope & ÷10–30x speed with verification first
   skills/ambitious/references/      prompts.md
   skills/ambitious/scripts/         ambition.py
-  skills/game-cinematic/SKILL.md    global cinematic lighting, roughness, aging, wetness & AgX tone mapping
-  skills/game-cinematic/references/ lighting-and-tech-catalog.md, cinematography-and-atmospherics.md,
-                                    lighting-and-wetness.md, aging-and-roughness.md,
-                                    tonemapping-and-optics.md, engine-adapters.md
-  skills/game-cinematic/scripts/    cinematic_check.py
   skills/ui-demo/SKILL.md           options to pick from, before building
   skills/ui-demo/scripts/           scaffold.py, template.html, serve.py
   skills/evidence/SKILL.md          the workflow
   skills/evidence/scripts/evidence.py   report builder
   skills/pr-evidence/SKILL.md       proof on a PR
   skills/pr-evidence/scripts/       chart.py, publish.py, section.py
-  skills/tpose-turnaround/SKILL.md   four aligned character reference views
-  skills/bird/SKILL.md              dual-mesh 3D bird turnaround, Blender rig & demo video
-  skills/bird/references/           providers.md, mcp_providers.json
-  skills/bird/scripts/              align_turnaround.py, setup_providers.py, generate_3d.py,
-                                    generate_audio.py, analyze_audio.py, rig_bird_blender.py, render_bird_demo.py
 ```
 
 ## This fork
 
-This fork adds opt-in project evidence policies to `ui-demo`, `evidence` and `pr-evidence`, commit-pinned PR evidence, and native Linux capture routes, and leaves out the bundled ElevenLabs MCP for Claude Code (the Antigravity `mcp_config.json` keeps it, as upstream). See [FORK.md](FORK.md) for the changes, install and upstream updates.
+This fork adds opt-in project evidence policies to `ui-demo`, `evidence` and `pr-evidence`, commit-pinned PR evidence, and native Linux capture routes, and leaves out seven upstream 3D and lookdev skills and the bundled ElevenLabs MCP. See [FORK.md](FORK.md) for the changes, install and upstream updates.
 
 ## License
 

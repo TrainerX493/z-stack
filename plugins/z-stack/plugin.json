@@ -2,13 +2,12 @@
   "name": "z-stack",
   "displayName": "z-stack",
   "version": "0.10.0-fork.1",
-  "description": "Proof-first agent workflows: 10x–100x ambition scaling with verification-first guardrails, global cinematic lookdev (lighting, roughness, aging, rain reflections, AgX tone mapping & optical texture), UI design demos, visual/PR evidence, 4-view orthographic T-pose/bind-pose turnaround sheets, and end-to-end 3D bird turnarounds, Blender rigging, ElevenLabs OAuth SFX, and HD demo videos.",
+  "description": "Proof-first agent workflows: 10x–100x ambition scaling with verification-first guardrails, 308-term game audits, UI design demos, and visual/PR evidence.",
   "author": {
     "name": "duola"
   },
   "repository": "https://github.com/duolahypercho/z-stack",
   "suggestedPrompts": [
-    "/z-stack:game-cinematic turn flat lighting cinematic with roughness, worn stairs, rain reflections, and AgX tone mapping",
     "/z-stack:ambitious 100x this goal and aim for 1s instead of 10s",
     "/z-stack:game-audit audit my game and plan the improvements"
   ]
