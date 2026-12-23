@@ -33,6 +33,8 @@ Same fixture, same window size, same appearance, same flags on both sides. Synth
 
 A headless compositor or browser you start yourself makes its sockets in `XDG_RUNTIME_DIR` (Sway, Weston) or `TMPDIR` (Chromium). Make those folders short, such as `mktemp -d /tmp/cap.XXXXXX`. Linux caps a socket path at 107 bytes, and past that Sway crashes on start and Chromium aborts at launch.
 
+On headless Sway, `WLR_RENDERER` must suit the machine. With a GPU use `gles2`: a Vulkan app can fail to open its window on `pixman` (`ERROR_SURFACE_LOST_KHR`). Use `pixman` where Vulkan runs in software. Open the app and take one frame before scripting any input, so a startup failure isn't mistaken for an input failure.
+
 ## 3. Capture before, then after
 
 - **Before** comes from a detached worktree at the base: `git worktree add --detach <scratch>/before-src <base>`. Build and capture there. Never stash, reset or check out over the person's working tree.
@@ -85,6 +87,8 @@ Record in each pair's note, and in the reply, the conditions both sides share:
 - the renderer, GPU and driver for native 3D.
 
 For spatial work, capture the views that show the change: the 2D plan, the 3D view, and navigation or collision overlays. For motion (movement, camera transitions, animation), add a recording or frame sequence with a trace of the inputs. A headless or offscreen render shows the frame, and only a real window under a compositor shows input handling.
+
+Report every check as passed, failed, interrupted or not run, with the last step reached and the reason if known. A run that was stopped from outside is interrupted, not failed. If a tool or the platform refused a check, report its exact message instead of working around it.
 
 When one side can't be captured, report which side and why. Pair only images of the same app under the same conditions. For timings, run the two sides one after the other with nothing else building.
 

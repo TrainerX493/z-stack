@@ -7,7 +7,7 @@
       "name": "z-stack",
       "source": "./plugins/z-stack",
       "description": "Proof-first workflows. z-stack:ambitious pushes small cautious goals 10x–100x bigger and compresses timelines ÷30 or task speed ÷10 (10s -> 1s) with verification first, kill dates, and IMPOSSIBLE.md tracking; z-stack:game-audit grades a game against a 308-term industry vocabulary and writes a phased improvement plan; z-stack:ui-demo builds one demo site with every design option side by side, each a working prototype, to pick from before building; z-stack:evidence captures before and after screenshots; z-stack:pr-evidence puts screenshots or charts from real measurements on a pull request.",
-      "version": "0.10.0-fork.1"
+      "version": "0.10.0-fork.2"
     }
   ]
 }
