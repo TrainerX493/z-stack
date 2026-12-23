@@ -1,0 +1,8 @@
+{
+  "name": "z-stack",
+  "private": true,
+  "license": "MIT",
+  "pi": {
+    "skills": ["./plugins/z-stack/skills"]
+  }
+}
